@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-brand: #1a4c8f;
+  --color-brand-deep: #0b2b55;
+  --color-brand-sky: #1e9cd7;
+  --color-brand-light: #e8eff8;
+  --color-canvas: #f8f7f4;
+  --color-canvas-alt: #efede8;
+  --color-ink: #12151c;
+  --color-ink-muted: #555c68;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    background-color: #f8f7f4;
+    color: #12151c;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.text-outline-brand {
+  -webkit-text-stroke: 1.5px rgba(26, 76, 143, 0.28);
+  color: transparent;
+}
+
+.text-outline-light {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
+  color: transparent;
+}
+
+/* Subtle editorial noise overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(18, 21, 28, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
